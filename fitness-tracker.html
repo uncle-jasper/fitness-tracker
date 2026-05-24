@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Move">
+<link rel="manifest" href="manifest.json">
 <title>Move</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -31,12 +32,12 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
 .week-range{font-size:13px;color:var(--text-muted)}
 .reset-btn{font-size:13px;color:var(--text-faint);background:none;border:none;cursor:pointer;padding:4px 0}
 .scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 32px}
-.tab-bar{display:flex;background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:3px;margin-bottom:16px}
-.tab{flex:1;padding:8px;font-size:14px;font-weight:500;border:none;background:transparent;color:var(--text-muted);border-radius:7px;cursor:pointer;transition:all 0.15s}
+.tab-bar{display:flex;background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius-sm);padding:3px;margin-bottom:16px;gap:2px}
+.tab{flex:1;padding:7px 4px;font-size:13px;font-weight:500;border:none;background:transparent;color:var(--text-muted);border-radius:7px;cursor:pointer;transition:all 0.15s;white-space:nowrap}
 .tab.active{background:var(--bg);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,0.1)}
 .view{display:none}.view.active{display:block}
 
-/* Day cards */
+/* Cards */
 .day-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
 .day-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px}
 .day-name{font-size:17px;font-weight:600}
@@ -47,6 +48,8 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
 .item-row:first-child{padding-top:0}
 .cb{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--border-strong);background:transparent;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
 .cb.on{background:var(--green);border-color:var(--green)}
+.cb.amber{border-color:#D4A017}
+.cb.amber.on{background:#D4A017;border-color:#D4A017}
 .cb svg{display:none;width:13px;height:13px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .cb.on svg{display:block}
 .item-label{font-size:15px;line-height:1.3;flex:1}
@@ -55,10 +58,21 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
 .item-sub.done{color:var(--text-faint)}
 .progress-wrap{margin-top:12px;background:var(--bg);border-radius:4px;height:4px}
 .progress-fill{height:4px;border-radius:4px;background:var(--green);transition:width 0.3s ease}
+.progress-fill.amber{background:#D4A017}
 .trail-note{font-size:13px;color:var(--text-muted);background:var(--green-light);border-radius:var(--radius-sm);padding:10px 12px;margin-top:12px;line-height:1.5}
 .phase-box{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
 .phase-title{font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px}
 .phase-text{font-size:13px;color:var(--text-muted);line-height:1.5}
+.checkin-banner{display:none;background:var(--amber-bg,#FFF3CD);border:0.5px solid var(--amber-border,#D4A017);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+.checkin-title{font-size:14px;font-weight:600;color:var(--amber-text,#7A5C00);margin-bottom:3px}
+.checkin-text{font-size:13px;color:var(--amber-text,#7A5C00);line-height:1.5}
+
+/* Morning tab */
+.morning-intro{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+.morning-intro-title{font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:4px}
+.morning-intro-text{font-size:13px;color:var(--text-muted);line-height:1.5}
+.optional-label{font-size:11px;font-weight:500;color:#D4A017;background:var(--amber-bg,#FFF3CD);padding:3px 8px;border-radius:20px;border:0.5px solid var(--amber-border,#D4A017)}
+.today-label{font-size:13px;color:var(--text-muted);margin-top:4px}
 
 /* Exercise reference */
 .section-label{font-size:12px;font-weight:600;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.06em;margin:20px 0 10px}
@@ -83,21 +97,23 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
   <div class="header">
     <div class="header-top">
       <div class="app-title">Move</div>
-      <button class="reset-btn" onclick="resetWeek()">Reset week</button>
+      <button class="reset-btn" id="reset-btn" onclick="handleReset()">Reset week</button>
     </div>
-    <div class="week-range" id="week-range"></div>
+    <div id="week-range" class="week-range"></div>
   </div>
 
   <div class="scroll">
     <div class="tab-bar">
       <button class="tab active" onclick="showTab('tracker')">This week</button>
+      <button class="tab" onclick="showTab('morning')">Morning</button>
       <button class="tab" onclick="showTab('exercises')">Exercises</button>
     </div>
 
+    <!-- TRACKER TAB -->
     <div id="tracker" class="view active">
-      <div id="checkin-banner" style="display:none;background:var(--amber-bg,#FFF3CD);border:0.5px solid var(--amber-border,#D4A017);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px">
-        <div style="font-size:14px;font-weight:600;color:var(--amber-text,#7A5C00);margin-bottom:3px">Time to check in</div>
-        <div style="font-size:13px;color:var(--amber-text,#7A5C00);line-height:1.5">You've completed 3 weeks — head back to Claude and report how it's going. Time to evaluate Phase 2.</div>
+      <div class="checkin-banner" id="checkin-banner">
+        <div class="checkin-title">Time to check in</div>
+        <div class="checkin-text">You've completed 3 weeks — head back to Claude and report how it's going. Time to evaluate Phase 2.</div>
       </div>
       <div id="phase-box" class="phase-box"></div>
       <div id="day-mon"></div>
@@ -106,6 +122,20 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
       <div id="day-wknd"></div>
     </div>
 
+    <!-- MORNING TAB -->
+    <div id="morning" class="view">
+      <div class="morning-intro">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+          <div class="morning-intro-title">Morning mobility</div>
+          <div class="optional-label">Optional</div>
+        </div>
+        <div class="morning-intro-text">7 minutes before work. Dynamic movement, not static holding — wakes the joints up rather than stretching cold. Especially valuable for scoliosis.</div>
+        <div class="today-label" id="today-label"></div>
+      </div>
+      <div id="morning-items"></div>
+    </div>
+
+    <!-- EXERCISES TAB -->
     <div id="exercises" class="view">
       <div class="section-label">Warm-up · 3 min</div>
       <div id="ex-warmup"></div>
@@ -113,11 +143,14 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
       <div id="ex-circuit"></div>
       <div class="section-label">Cool-down · 3 min</div>
       <div id="ex-cooldown"></div>
+      <div class="section-label">Morning stretches</div>
+      <div id="ex-morning"></div>
     </div>
   </div>
 </div>
 
 <script>
+// ── DATA ──────────────────────────────────────────────────────────────
 const STRENGTH = [
   {id:'warmup', label:'Warm-up', sub:'Arm circles · hip circles · cat-cow · 10 bodyweight squats'},
   {id:'s1', label:'Goblet squat', sub:'3×10 @ 25–30 lb'},
@@ -129,10 +162,18 @@ const STRENGTH = [
   {id:'s7', label:'Lateral raise', sub:'3×12 @ 8 lb'},
   {id:'cooldown', label:'Cool-down', sub:'Hip flexor stretch · chest opener · child\'s pose'},
 ];
-
 const WEEKEND = [
   {id:'w1', label:'Walk or hike', sub:'45–60 min · camera + notebook welcome'},
   {id:'w2', label:'Post-walk reflection', sub:'3 sentences, a photo idea, or a writing seed'},
+];
+const MORNING_ITEMS = [
+  {id:'m1', label:'Cat-cow', sub:'60 sec · 10 slow cycles, breathe into each position'},
+  {id:'m2', label:'Thread the needle', sub:'30 sec each side · rotate upper spine toward floor'},
+  {id:'m3', label:'Child\'s pose with side reach', sub:'30 sec each side · walk hands to each side'},
+  {id:'m4', label:'Hip flexor stretch', sub:'40 sec each side · kneeling, torso tall'},
+  {id:'m5', label:'90/90 hip stretch', sub:'45 sec each side · sit tall over front shin'},
+  {id:'m6', label:'Doorway chest opener', sub:'30 sec · forearms on frame, step through'},
+  {id:'m7', label:'Neck side stretch', sub:'20 sec each side · ear toward shoulder, no pulling'},
 ];
 
 const EX = {
@@ -155,69 +196,105 @@ const EX = {
     {name:'Hip flexor stretch',meta:'30 sec each side',desc:'Kneel on one knee, other foot forward. Shift weight forward until you feel the stretch in the front of your back hip. Keep your torso tall. Switch sides.',note:'Notice which side is tighter — scoliosis-related hip discomfort is almost always asymmetric.'},
     {name:'Chest opener',meta:'30 sec',desc:'Clasp hands behind your back. Gently squeeze shoulder blades together and lift your chest. Look slightly up if your neck allows.',note:'Counteracts desk posture and forward rounding. Good direct relief for scoliosis-related shoulder discomfort.'},
     {name:'Child\'s pose',meta:'45–60 sec',desc:'Kneel and sit back toward your heels, extending arms forward on the floor. Let your back relax and broaden. Breathe into the low back.',note:'Full spinal decompression. A perfect final move — you\'re letting everything settle after being loaded.'},
+  ],
+  morning:[
+    {name:'Cat-cow',meta:'60 sec · 10 cycles',desc:'On hands and knees. Arch back and look up (cow), then round spine and tuck chin (cat). Slow and deliberate — breathe into each end position.',note:'Your spine has been compressed all night. This is the single most important morning move for scoliosis.'},
+    {name:'Thread the needle',meta:'30 sec each side',desc:'On hands and knees. Slide one arm under your body along the floor, rotating your upper spine until your shoulder drops toward the ground. Hold briefly, return, repeat gently.',note:'Targets thoracic rotation — where scoliosis creates the most stiffness. Go slowly, especially first thing.'},
+    {name:'Child\'s pose with side reach',meta:'30 sec each side',desc:'From child\'s pose, walk both hands to one side and hold. Feel the stretch along the opposite side of your torso and into your hip. Alternate sides.',note:'Addresses the lateral muscle shortening that scoliosis creates on one side. You\'ll notice one side is tighter — that\'s useful information.'},
+    {name:'Hip flexor stretch',meta:'40 sec each side',desc:'One knee on the floor, other foot forward. Shift weight forward until you feel the front of the back hip open. Keep your torso tall and neutral.',note:'Tight hip flexors tilt the pelvis forward and directly worsen scoliosis-related hip discomfort. Critical for desk workers.'},
+    {name:'90/90 hip stretch',meta:'45 sec each side',desc:'Sit on the floor with both legs bent at 90 degrees — one in front, one to the side. Sit tall over the front shin. Swap sides.',note:'Hip internal and external rotation simultaneously — the mobility most people lose first. Asymmetry between sides is common with scoliosis.'},
+    {name:'Doorway chest opener',meta:'30 sec',desc:'Stand in a doorframe, forearms on each side, one foot stepped through. Let gravity open your chest gently. Don\'t force it.',note:'Scoliosis and desk posture both pull the chest forward and in. This directly counteracts that pattern.'},
+    {name:'Neck side stretch',meta:'20 sec each side',desc:'Drop one ear toward your shoulder. Let the opposite shoulder relax downward. Don\'t pull with your hand — just let gravity do the work.',note:'Scoliosis tension often travels up into the neck. This releases it gently without any force.'},
   ]
 };
 
-const PROGRAM_START=new Date('2026-05-25');
-const PHASES=[
-  {weeks:[1,2,3],title:'Phase 1 — Re-entry',text:'Just show up. 3 rounds, moderate effort. Skip an exercise if your hip or shoulder flares — never skip the session.'},
-  {weeks:[4,5,6],title:'Phase 2 — Consolidation',text:'Add a 4th round to the circuit. Extend weekend walks or hikes by 10–15 min. Bump weight slightly if 3×10 feels easy.'},
-  {weeks:[7,8,9,10],title:'Phase 3 — Build',text:'Increase weight on goblet squat, row, and RDL. Consider re-introducing light jogging intervals on weekend walks if it feels natural.'},
+// ── PHASE CONFIG ──────────────────────────────────────────────────────
+const PROGRAM_START = new Date('2026-05-25');
+const PHASES = [
+  {weeks:[1,2,3], title:'Phase 1 — Re-entry', text:'Just show up. 3 rounds, moderate effort. Skip an exercise if your hip or shoulder flares — never skip the session.'},
+  {weeks:[4,5,6], title:'Phase 2 — Consolidation', text:'Add a 4th round to the circuit. Extend weekend walks or hikes by 10–15 min. Bump weight slightly if 3×10 feels easy.'},
+  {weeks:[7,8,9,10], title:'Phase 3 — Build', text:'Increase weight on goblet squat, row, and RDL. Consider re-introducing light jogging intervals on weekend walks if it feels natural.'},
 ];
 
+// ── DATE HELPERS ──────────────────────────────────────────────────────
 function getCurrentMonday(){
-  const today=new Date();today.setHours(0,0,0,0);
-  const start=new Date(PROGRAM_START);start.setHours(0,0,0,0);
-  if(today<start) return start;
-  const day=today.getDay(),diff=today.getDate()-day+(day===0?-6:1);
-  const mon=new Date(today);mon.setDate(diff);return mon;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const start = new Date(PROGRAM_START); start.setHours(0,0,0,0);
+  if(today < start) return start;
+  const day = today.getDay(), diff = today.getDate() - day + (day===0 ? -6 : 1);
+  const mon = new Date(today); mon.setDate(diff); return mon;
 }
 function getWeekNumber(){
-  const mon=getCurrentMonday();
-  const start=new Date(PROGRAM_START);start.setHours(0,0,0,0);
-  const diff=Math.floor((mon-start)/(7*86400000))+1;
-  return Math.max(1,diff);
+  const mon = getCurrentMonday();
+  const start = new Date(PROGRAM_START); start.setHours(0,0,0,0);
+  return Math.max(1, Math.floor((mon - start) / (7*86400000)) + 1);
 }
 function getPhase(wk){
-  for(const p of PHASES){if(p.weeks.includes(wk))return p;}
+  for(const p of PHASES){ if(p.weeks.includes(wk)) return p; }
   return PHASES[PHASES.length-1];
 }
-function getWeekId(){
-  const mon=getCurrentMonday();
-  return mon.toISOString().slice(0,10);
-}
-function getKey(){return 'move_'+getWeekId()}
-let state={};
-function load(){try{const s=localStorage.getItem(getKey());state=s?JSON.parse(s):{}}catch(e){state={}}}
-function save(){try{localStorage.setItem(getKey(),JSON.stringify(state))}catch(e){}}
+function getWeekId(){ return getCurrentMonday().toISOString().slice(0,10); }
+function getTodayId(){ return new Date().toISOString().slice(0,10); }
 
+// ── STORAGE ───────────────────────────────────────────────────────────
+function getWeekKey(){ return 'move_week_' + getWeekId(); }
+function getMorningKey(){ return 'move_morning_' + getTodayId(); }
+let weekState = {}, morningState = {};
+function loadAll(){
+  try{ weekState = JSON.parse(localStorage.getItem(getWeekKey()) || '{}'); }catch(e){ weekState={}; }
+  try{ morningState = JSON.parse(localStorage.getItem(getMorningKey()) || '{}'); }catch(e){ morningState={}; }
+}
+function saveWeek(){ try{ localStorage.setItem(getWeekKey(), JSON.stringify(weekState)); }catch(e){} }
+function saveMorning(){ try{ localStorage.setItem(getMorningKey(), JSON.stringify(morningState)); }catch(e){} }
+
+// ── HEADER ────────────────────────────────────────────────────────────
 function setWeekLabel(){
-  const mon=getCurrentMonday();
-  const sun=new Date(mon);sun.setDate(mon.getDate()+6);
-  const fmt={month:'short',day:'numeric'};
-  const wk=getWeekNumber();
-  document.getElementById('week-range').textContent=
-    'Week '+wk+' · '+mon.toLocaleDateString('en-US',fmt)+' – '+sun.toLocaleDateString('en-US',fmt);
+  const mon = getCurrentMonday();
+  const sun = new Date(mon); sun.setDate(mon.getDate()+6);
+  const fmt = {month:'short', day:'numeric'};
+  const wk = getWeekNumber();
+  document.getElementById('week-range').textContent =
+    'Week ' + wk + ' · ' + mon.toLocaleDateString('en-US',fmt) + ' – ' + sun.toLocaleDateString('en-US',fmt);
 }
-
 function renderPhaseBox(){
-  const wk=getWeekNumber();
-  const phase=getPhase(wk);
-  document.getElementById('phase-box').innerHTML=
+  const wk = getWeekNumber();
+  const phase = getPhase(wk);
+  document.getElementById('phase-box').innerHTML =
     `<div class="phase-title">${phase.title}</div><div class="phase-text">${phase.text}</div>`;
-  document.getElementById('checkin-banner').style.display=(wk===4)?'block':'none';
+  document.getElementById('checkin-banner').style.display = (wk===4) ? 'block' : 'none';
+}
+function setTodayLabel(){
+  const d = new Date();
+  document.getElementById('today-label').textContent =
+    d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'});
+}
+function handleReset(){
+  const tab = document.querySelector('.tab.active').getAttribute('onclick').match(/'(\w+)'/)[1];
+  if(tab === 'morning'){
+    if(!confirm('Clear today\'s morning stretches?')) return;
+    morningState = {}; saveMorning(); renderMorning();
+  } else {
+    if(!confirm('Reset all checkboxes for this week?')) return;
+    weekState = {}; saveWeek(); renderTracker();
+  }
+}
+function updateResetLabel(){
+  const tab = document.querySelector('.tab.active').getAttribute('onclick').match(/'(\w+)'/)[1];
+  document.getElementById('reset-btn').textContent = tab === 'morning' ? 'Reset today' : 'Reset week';
 }
 
-function checkSVG(){return`<svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9.5 10.5,2.5"/></svg>`}
+// ── SVG CHECK ─────────────────────────────────────────────────────────
+function checkSVG(){ return `<svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9.5 10.5,2.5"/></svg>`; }
 
+// ── WEEK TRACKER ──────────────────────────────────────────────────────
 function renderDay(dayId, label, type, items, trailNote){
-  const c=document.getElementById('day-'+dayId);
-  let checked=0;
-  const rows=items.map(item=>{
-    const k=dayId+'_'+item.id;
-    const on=!!state[k];
-    if(on)checked++;
-    return`<div class="item-row" onclick="toggle('${dayId}','${item.id}',${items.length})" role="checkbox" aria-checked="${on}">
+  const c = document.getElementById('day-'+dayId);
+  let checked = 0;
+  const rows = items.map(item => {
+    const k = dayId+'_'+item.id;
+    const on = !!weekState[k];
+    if(on) checked++;
+    return `<div class="item-row" onclick="toggleWeek('${dayId}','${item.id}')" role="checkbox" aria-checked="${on}">
       <div class="cb${on?' on':''}" id="cb-${k}">${checkSVG()}</div>
       <div>
         <div class="item-label${on?' done':''}" id="lbl-${k}">${item.label}</div>
@@ -225,8 +302,8 @@ function renderDay(dayId, label, type, items, trailNote){
       </div>
     </div>`;
   }).join('');
-  const pct=Math.round(checked/items.length*100);
-  c.innerHTML=`<div class="day-card">
+  const pct = Math.round(checked/items.length*100);
+  c.innerHTML = `<div class="day-card">
     <div class="day-head"><div class="day-name">${label}</div><div class="day-badge">${type}</div></div>
     <div class="day-type">${type==='Strength'?'Mon / Wed / Thu':'Weekend'}</div>
     ${rows}
@@ -234,40 +311,66 @@ function renderDay(dayId, label, type, items, trailNote){
     ${trailNote?`<div class="trail-note">Swap a long walk for a hike any weekend — Placerita Canyon, Ed Davis, or Towsley all count.</div>`:''}
   </div>`;
 }
-
-function toggle(dayId, itemId, total){
-  const k=dayId+'_'+itemId;
-  state[k]=!state[k];
-  save();
-  const on=state[k];
-  document.getElementById('cb-'+k).className='cb'+(on?' on':'');
-  document.getElementById('lbl-'+k).className='item-label'+(on?' done':'');
-  document.getElementById('sub-'+k).className='item-sub'+(on?' done':'');
-  const items=dayId==='wknd'?WEEKEND:STRENGTH;
-  let checked=0;
-  items.forEach(i=>{if(state[dayId+'_'+i.id])checked++;});
-  document.getElementById('bar-'+dayId).style.width=Math.round(checked/items.length*100)+'%';
+function toggleWeek(dayId, itemId){
+  const k = dayId+'_'+itemId;
+  weekState[k] = !weekState[k];
+  saveWeek();
+  const on = weekState[k];
+  document.getElementById('cb-'+k).className = 'cb'+(on?' on':'');
+  document.getElementById('lbl-'+k).className = 'item-label'+(on?' done':'');
+  document.getElementById('sub-'+k).className = 'item-sub'+(on?' done':'');
+  const items = dayId==='wknd' ? WEEKEND : STRENGTH;
+  let checked = 0;
+  items.forEach(i=>{ if(weekState[dayId+'_'+i.id]) checked++; });
+  document.getElementById('bar-'+dayId).style.width = Math.round(checked/items.length*100)+'%';
 }
-
-function resetWeek(){
-  if(!confirm('Reset all checkboxes for this week?'))return;
-  state={};save();renderTracker();
-}
-
 function renderTracker(){
-  setWeekLabel();
-  renderPhaseBox();
+  setWeekLabel(); renderPhaseBox();
   renderDay('mon','Monday','Strength',STRENGTH,false);
   renderDay('wed','Wednesday','Strength',STRENGTH,false);
   renderDay('thu','Thursday','Strength',STRENGTH,false);
   renderDay('wknd','Weekend','Walk / Hike',WEEKEND,true);
 }
 
-function renderEx(containerId, exArr){
-  const c=document.getElementById(containerId);
-  c.innerHTML=exArr.map((ex,i)=>{
-    const id='x-'+containerId+'-'+i;
-    return`<div class="ex-card">
+// ── MORNING ROUTINE ───────────────────────────────────────────────────
+function renderMorning(){
+  setTodayLabel();
+  const c = document.getElementById('morning-items');
+  let checked = 0;
+  const rows = MORNING_ITEMS.map(item => {
+    const on = !!morningState[item.id];
+    if(on) checked++;
+    return `<div class="day-card" style="margin-bottom:8px">
+      <div class="item-row" style="padding:0" onclick="toggleMorning('${item.id}')" role="checkbox" aria-checked="${on}">
+        <div class="cb amber${on?' on':''}" id="mcb-${item.id}">${checkSVG()}</div>
+        <div>
+          <div class="item-label${on?' done':''}" id="mlbl-${item.id}">${item.label}</div>
+          <div class="item-sub${on?' done':''}" id="msub-${item.id}">${item.sub}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const pct = Math.round(checked/MORNING_ITEMS.length*100);
+  c.innerHTML = rows + `<div class="progress-wrap" style="margin-top:4px"><div class="progress-fill amber" id="bar-morning" style="width:${pct}%"></div></div>`;
+}
+function toggleMorning(itemId){
+  morningState[itemId] = !morningState[itemId];
+  saveMorning();
+  const on = morningState[itemId];
+  document.getElementById('mcb-'+itemId).className = 'cb amber'+(on?' on':'');
+  document.getElementById('mlbl-'+itemId).className = 'item-label'+(on?' done':'');
+  document.getElementById('msub-'+itemId).className = 'item-sub'+(on?' done':'');
+  let checked = 0;
+  MORNING_ITEMS.forEach(i=>{ if(morningState[i.id]) checked++; });
+  document.getElementById('bar-morning').style.width = Math.round(checked/MORNING_ITEMS.length*100)+'%';
+}
+
+// ── EXERCISE REFERENCE ────────────────────────────────────────────────
+function renderExList(containerId, exArr){
+  const c = document.getElementById(containerId);
+  c.innerHTML = exArr.map((ex,i) => {
+    const id = 'x-'+containerId+'-'+i;
+    return `<div class="ex-card">
       <div class="ex-top" onclick="toggleEx('${id}')">
         <div class="ex-left">
           <div class="ex-name">${ex.name}</div>
@@ -283,30 +386,36 @@ function renderEx(containerId, exArr){
     </div>`;
   }).join('');
 }
-
 function toggleEx(id){
-  const body=document.getElementById(id);
-  const chev=document.getElementById('chev-'+id);
-  const open=body.classList.toggle('open');
-  chev.classList.toggle('open',open);
+  document.getElementById(id).classList.toggle('open');
+  document.getElementById('chev-'+id).classList.toggle('open');
+}
+function renderExercises(){
+  renderExList('ex-warmup', EX.warmup);
+  renderExList('ex-circuit', EX.circuit);
+  renderExList('ex-cooldown', EX.cooldown);
+  renderExList('ex-morning', EX.morning);
 }
 
+// ── TABS ──────────────────────────────────────────────────────────────
 function showTab(tab){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.querySelector(`[onclick="showTab('${tab}')"]`).classList.add('active');
   document.getElementById(tab).classList.add('active');
+  updateResetLabel();
 }
 
-function renderExercises(){
-  renderEx('ex-warmup',EX.warmup);
-  renderEx('ex-circuit',EX.circuit);
-  renderEx('ex-cooldown',EX.cooldown);
-}
-
-load();
+// ── INIT ──────────────────────────────────────────────────────────────
+loadAll();
 renderTracker();
+renderMorning();
 renderExercises();
+
+// ── SERVICE WORKER ────────────────────────────────────────────────────
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
 </script>
 </body>
 </html>
