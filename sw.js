@@ -1,4 +1,4 @@
-const CACHE = 'move-v2';
+const CACHE = 'move-v3';
 const ASSETS = [
   '/fitness-tracker/fitness-tracker.html',
   '/fitness-tracker/manifest.json',

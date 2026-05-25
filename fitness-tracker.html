@@ -133,7 +133,7 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
       <div id="phase-box" class="phase-box"></div>
       <div id="day-mon"></div>
       <div id="day-wed"></div>
-      <div id="day-thu"></div>
+      <div id="day-sat"></div>
       <div id="day-wknd"></div>
     </div>
 
@@ -202,7 +202,7 @@ const EX = {
   circuit:[
     {name:'Goblet squat',meta:'10 reps @ 25–30 lb',desc:'Hold one dumbbell vertically at your chest with both hands. Squat down keeping elbows inside your knees. Drive heels into the floor to stand.',note:'The goblet position keeps your torso upright and loading symmetrical — ideal for scoliosis.'},
     {name:'Single-arm dumbbell row',meta:'10 reps each side @ 25–30 lb',desc:'One hand and same-side knee on a bench or chair. Other arm hangs with dumbbell. Pull elbow up and back, shoulder level. Lower slowly.',note:'Do both sides equally. Scoliosis often creates left-right imbalances — pay attention to any difference between sides.'},
-    {name:'Dead bug',meta:'8 reps each side · bodyweight',desc:'Lie on back, arms at ceiling, knees 90° in air. Slowly lower opposite arm and leg toward the floor, lower back pressed flat. Return and switch.',note:'One of the best scoliosis-safe core moves. If your low back lifts off the floor, reduce range of motion.'},
+    {name:'Dead bug',meta:'8 reps each side · bodyweight',desc:'Lie on back, arms at ceiling, knees 90° in air. Slowly lower opposite arm and leg toward the floor, lower back pressed flat. Return and switch.',note:'One of the best scoliosis-safe core moves. If your low back lifts off the floor, reduce range of motion. To feel it more: exhale fully and brace your core hard before lowering each limb, then take a slow 4-count to lower. The deep stabilizers doing the work here are slow-twitch — they don\'t burn like crunches, but they\'re exactly what scoliosis needs trained.'},
     {name:'Romanian deadlift',meta:'10 reps @ 25 lb',desc:'Dumbbells in each hand, feet hip-width. Hinge at hips — push them back, slight knee bend, flat back. Feel the hamstring stretch. Drive hips forward to stand.',note:'If your hip flares, try single-leg RDL at lighter weight — often more scoliosis-friendly.'},
     {name:'Dumbbell curl',meta:'12 reps @ 15 lb',desc:'Stand with dumbbells at sides, palms forward. Curl both together or alternate. Keep elbows pinned to your sides throughout.',note:'Watch for shoulder compensation — scoliosis can make this subtle. Both arms should move symmetrically.'},
     {name:'Side plank hold',meta:'20 sec each side · bodyweight',desc:'On one forearm and the side of your bottom foot. Hold a straight line from head to heel. Don\'t let the hip drop.',note:'Go to a bent-knee version if the full version strains your hip or shoulder. Your weaker side reflects your scoliosis lean.'},
@@ -321,7 +321,7 @@ function renderStrengthDay(dayId, label){
 
   c.innerHTML = `<div class="day-card">
     <div class="day-head"><div class="day-name">${label}</div><div class="day-badge">Strength</div></div>
-    <div class="day-subhead">Mon / Wed / Thu</div>
+    <div class="day-subhead">Mon / Wed / Sat</div>
     ${warmupRow}
     <div class="round-divider"></div>
     <div class="round-selector" id="roundsel-${dayId}">${roundBtns}</div>
@@ -335,7 +335,7 @@ function renderStrengthDay(dayId, label){
 function setRound(dayId, r){
   weekState[`${dayId}_activeRound`] = r;
   saveWeek();
-  renderStrengthDay(dayId, {mon:'Monday',wed:'Wednesday',thu:'Thursday'}[dayId]);
+  renderStrengthDay(dayId, {mon:'Monday',wed:'Wednesday',sat:'Saturday'}[dayId]);
 }
 
 function toggleSingle(dayId, which){
@@ -421,7 +421,7 @@ function renderTracker(){
   renderTrackerHeader();
   renderStrengthDay('mon','Monday');
   renderStrengthDay('wed','Wednesday');
-  renderStrengthDay('thu','Thursday');
+  renderStrengthDay('sat','Saturday');
   renderWeekend();
 }
 
