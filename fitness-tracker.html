@@ -37,14 +37,24 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
 .tab.active{background:var(--bg);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,0.1)}
 .view{display:none}.view.active{display:block}
 
-/* Cards */
+/* Phase / banner */
+.phase-box{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+.phase-title{font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px}
+.phase-text{font-size:13px;color:var(--text-muted);line-height:1.5}
+.checkin-banner{display:none;background:var(--amber-bg,#FFF3CD);border:0.5px solid var(--amber-border,#D4A017);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+.checkin-title{font-size:14px;font-weight:600;color:var(--amber-text,#7A5C00);margin-bottom:3px}
+.checkin-text{font-size:13px;color:var(--amber-text,#7A5C00);line-height:1.5}
+
+/* Day card */
 .day-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
 .day-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px}
 .day-name{font-size:17px;font-weight:600}
 .day-badge{font-size:11px;font-weight:500;color:var(--text-muted);background:var(--bg);padding:3px 8px;border-radius:20px;border:0.5px solid var(--border)}
-.day-type{font-size:12px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:14px}
+.day-subhead{font-size:12px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:14px}
+
+/* Shared row */
 .item-row{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:0.5px solid var(--border);cursor:pointer;user-select:none}
-.item-row:last-child{border-bottom:none;padding-bottom:4px}
+.item-row:last-child{border-bottom:none;padding-bottom:2px}
 .item-row:first-child{padding-top:0}
 .cb{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--border-strong);background:transparent;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
 .cb.on{background:var(--green);border-color:var(--green)}
@@ -56,25 +66,30 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
 .item-label.done{color:var(--text-faint);text-decoration:line-through}
 .item-sub{font-size:13px;color:var(--text-muted);margin-top:2px;line-height:1.4}
 .item-sub.done{color:var(--text-faint)}
+
+/* Progress */
 .progress-wrap{margin-top:12px;background:var(--bg);border-radius:4px;height:4px}
 .progress-fill{height:4px;border-radius:4px;background:var(--green);transition:width 0.3s ease}
 .progress-fill.amber{background:#D4A017}
-.trail-note{font-size:13px;color:var(--text-muted);background:var(--green-light);border-radius:var(--radius-sm);padding:10px 12px;margin-top:12px;line-height:1.5}
-.phase-box{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
-.phase-title{font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px}
-.phase-text{font-size:13px;color:var(--text-muted);line-height:1.5}
-.checkin-banner{display:none;background:var(--amber-bg,#FFF3CD);border:0.5px solid var(--amber-border,#D4A017);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
-.checkin-title{font-size:14px;font-weight:600;color:var(--amber-text,#7A5C00);margin-bottom:3px}
-.checkin-text{font-size:13px;color:var(--amber-text,#7A5C00);line-height:1.5}
 
-/* Morning tab */
+/* Round selector */
+.round-selector{display:flex;gap:6px;margin:12px 0 10px}
+.round-btn{flex:1;padding:7px 4px;font-size:13px;font-weight:500;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer;transition:all 0.15s;position:relative}
+.round-btn.active{border-color:var(--green);color:var(--green);background:var(--green-light)}
+.round-btn.complete{border-color:var(--green);background:var(--green);color:#fff}
+.round-divider{height:0.5px;background:var(--border);margin:10px 0}
+
+/* Weekend */
+.trail-note{font-size:13px;color:var(--text-muted);background:var(--green-light);border-radius:var(--radius-sm);padding:10px 12px;margin-top:12px;line-height:1.5}
+
+/* Morning */
 .morning-intro{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
 .morning-intro-title{font-size:13px;font-weight:600;color:var(--text-muted);margin-bottom:4px}
 .morning-intro-text{font-size:13px;color:var(--text-muted);line-height:1.5}
 .optional-label{font-size:11px;font-weight:500;color:#D4A017;background:var(--amber-bg,#FFF3CD);padding:3px 8px;border-radius:20px;border:0.5px solid var(--amber-border,#D4A017)}
-.today-label{font-size:13px;color:var(--text-muted);margin-top:4px}
+.today-label{font-size:13px;color:var(--text-faint);margin-top:6px}
 
-/* Exercise reference */
+/* Exercises reference */
 .section-label{font-size:12px;font-weight:600;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.06em;margin:20px 0 10px}
 .section-label:first-child{margin-top:0}
 .ex-card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
@@ -84,12 +99,12 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
 .ex-meta{font-size:13px;color:var(--text-muted)}
 .chevron{width:20px;height:20px;flex-shrink:0;color:var(--text-faint);transition:transform 0.2s}
 .chevron.open{transform:rotate(180deg)}
-.ex-body{padding:0 16px;max-height:0;overflow:hidden;transition:max-height 0.25s ease,padding 0.2s}
+.ex-body{padding:0 16px;max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.2s}
 .ex-body.open{max-height:400px;padding:0 16px 14px}
 .ex-desc{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:8px}
 .ex-scolio{font-size:13px;color:var(--green-dark);background:var(--green-light);padding:8px 10px;border-radius:var(--radius-sm);line-height:1.5}
 @media(prefers-color-scheme:dark){.ex-scolio{color:#9FE1CB}}
-.divider{height:0.5px;background:var(--border);margin:0 16px}
+.ex-divider{height:0.5px;background:var(--border);margin:0 16px}
 </style>
 </head>
 <body>
@@ -109,7 +124,7 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
       <button class="tab" onclick="showTab('exercises')">Exercises</button>
     </div>
 
-    <!-- TRACKER TAB -->
+    <!-- TRACKER -->
     <div id="tracker" class="view active">
       <div class="checkin-banner" id="checkin-banner">
         <div class="checkin-title">Time to check in</div>
@@ -122,20 +137,20 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
       <div id="day-wknd"></div>
     </div>
 
-    <!-- MORNING TAB -->
+    <!-- MORNING -->
     <div id="morning" class="view">
       <div class="morning-intro">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
           <div class="morning-intro-title">Morning mobility</div>
           <div class="optional-label">Optional</div>
         </div>
-        <div class="morning-intro-text">7 minutes before work. Dynamic movement, not static holding — wakes the joints up rather than stretching cold. Especially valuable for scoliosis.</div>
+        <div class="morning-intro-text">7 minutes before work. Dynamic movement, not static holding — wakes the joints up rather than stretching cold.</div>
         <div class="today-label" id="today-label"></div>
       </div>
       <div id="morning-items"></div>
     </div>
 
-    <!-- EXERCISES TAB -->
+    <!-- EXERCISES -->
     <div id="exercises" class="view">
       <div class="section-label">Warm-up · 3 min</div>
       <div id="ex-warmup"></div>
@@ -151,150 +166,221 @@ html,body{height:100%;background:var(--bg);font-family:-apple-system,BlinkMacSys
 
 <script>
 // ── DATA ──────────────────────────────────────────────────────────────
-const STRENGTH = [
-  {id:'warmup', label:'Warm-up', sub:'Arm circles · hip circles · cat-cow · 10 bodyweight squats'},
-  {id:'s1', label:'Goblet squat', sub:'3×10 @ 25–30 lb'},
-  {id:'s2', label:'Single-arm row', sub:'3×10 each side @ 25–30 lb'},
-  {id:'s3', label:'Dead bug', sub:'3×8 each side · bodyweight'},
-  {id:'s4', label:'Romanian deadlift', sub:'3×10 @ 25 lb'},
-  {id:'s5', label:'Dumbbell curl', sub:'3×12 @ 15 lb'},
-  {id:'s6', label:'Side plank hold', sub:'3×20 sec each side · bodyweight'},
-  {id:'s7', label:'Lateral raise', sub:'3×12 @ 8 lb'},
-  {id:'cooldown', label:'Cool-down', sub:'Hip flexor stretch · chest opener · child\'s pose'},
+const WARMUP  = {id:'warmup',   label:'Warm-up',   sub:'Arm circles · hip circles · cat-cow · 10 bodyweight squats'};
+const COOLDOWN= {id:'cooldown', label:'Cool-down',  sub:'Hip flexor stretch · chest opener · child\'s pose'};
+const CIRCUIT = [
+  {id:'s1', label:'Goblet squat',        sub:'10 reps @ 25–30 lb'},
+  {id:'s2', label:'Single-arm row',      sub:'10 reps each side @ 25–30 lb'},
+  {id:'s3', label:'Dead bug',            sub:'8 reps each side · bodyweight'},
+  {id:'s4', label:'Romanian deadlift',   sub:'10 reps @ 25 lb'},
+  {id:'s5', label:'Dumbbell curl',       sub:'12 reps @ 15 lb'},
+  {id:'s6', label:'Side plank hold',     sub:'20 sec each side · bodyweight'},
+  {id:'s7', label:'Lateral raise',       sub:'12 reps @ 8 lb'},
 ];
 const WEEKEND = [
-  {id:'w1', label:'Walk or hike', sub:'45–60 min · camera + notebook welcome'},
-  {id:'w2', label:'Post-walk reflection', sub:'3 sentences, a photo idea, or a writing seed'},
+  {id:'w1', label:'Walk or hike',        sub:'45–60 min · camera + notebook welcome'},
+  {id:'w2', label:'Post-walk reflection',sub:'3 sentences, a photo idea, or a writing seed'},
 ];
 const MORNING_ITEMS = [
-  {id:'m1', label:'Cat-cow', sub:'60 sec · 10 slow cycles, breathe into each position'},
-  {id:'m2', label:'Thread the needle', sub:'30 sec each side · rotate upper spine toward floor'},
-  {id:'m3', label:'Child\'s pose with side reach', sub:'30 sec each side · walk hands to each side'},
-  {id:'m4', label:'Hip flexor stretch', sub:'40 sec each side · kneeling, torso tall'},
-  {id:'m5', label:'90/90 hip stretch', sub:'45 sec each side · sit tall over front shin'},
-  {id:'m6', label:'Doorway chest opener', sub:'30 sec · forearms on frame, step through'},
-  {id:'m7', label:'Neck side stretch', sub:'20 sec each side · ear toward shoulder, no pulling'},
+  {id:'m1', label:'Cat-cow',                    sub:'60 sec · 10 slow cycles'},
+  {id:'m2', label:'Thread the needle',          sub:'30 sec each side'},
+  {id:'m3', label:'Child\'s pose with side reach', sub:'30 sec each side'},
+  {id:'m4', label:'Hip flexor stretch',         sub:'40 sec each side · kneeling'},
+  {id:'m5', label:'90/90 hip stretch',          sub:'45 sec each side'},
+  {id:'m6', label:'Doorway chest opener',       sub:'30 sec'},
+  {id:'m7', label:'Neck side stretch',          sub:'20 sec each side'},
 ];
+const ROUNDS = 3;
 
 const EX = {
   warmup:[
-    {name:'Arm circles',meta:'30 sec each direction',desc:'Stand tall, arms extended to sides. Make slow, controlled circles — forward then back. Focus on opening the shoulder joint before loading.',note:'Moves both shoulders symmetrically — important before unilateral work with scoliosis.'},
-    {name:'Hip circles',meta:'10 each direction',desc:'Hands on hips, feet shoulder-width. Draw slow circles with your hips, keeping your upper body still and tall.',note:'Directly targets the hip joint that can nag with scoliosis. Mobilize it before you load it.'},
-    {name:'Cat-cow',meta:'8–10 slow reps',desc:'On hands and knees. Arch back and look up (cow), then round your spine and tuck your chin (cat). Move slowly and breathe into each position.',note:'The single best pre-session move for scoliosis — moves the full spine through its range before resistance work.'},
-    {name:'Bodyweight squat',meta:'10 reps',desc:'Feet shoulder-width, toes slightly out. Sit back and down until thighs approach parallel. Drive through heels to stand tall.',note:'Warms up the legs and reinforces the squat pattern before adding the goblet weight.'},
+    {name:'Arm circles',meta:'30 sec each direction',desc:'Stand tall, arms extended to sides. Make slow, controlled circles — forward then back.',note:'Moves both shoulders symmetrically — important before unilateral work with scoliosis.'},
+    {name:'Hip circles',meta:'10 each direction',desc:'Hands on hips, feet shoulder-width. Draw slow circles with your hips, keeping your upper body still.',note:'Mobilizes the hip joint before loading — directly relevant to scoliosis-related hip discomfort.'},
+    {name:'Cat-cow',meta:'8–10 slow reps',desc:'On hands and knees. Arch back and look up (cow), then round spine and tuck chin (cat). Move slowly and breathe into each position.',note:'The single best pre-session move for scoliosis — moves the full spine through its range before any resistance work.'},
+    {name:'Bodyweight squat',meta:'10 reps',desc:'Feet shoulder-width, toes slightly out. Sit back and down until thighs approach parallel. Drive through heels to stand.',note:'Warms up the legs and reinforces the squat pattern before adding the goblet weight.'},
   ],
   circuit:[
-    {name:'Goblet squat',meta:'3×10 @ 25–30 lb',desc:'Hold one dumbbell vertically at your chest with both hands. Squat down keeping elbows inside your knees. Drive heels into the floor to stand.',note:'The goblet position keeps your torso upright and loading symmetrical — ideal for scoliosis.'},
-    {name:'Single-arm dumbbell row',meta:'3×10 each side @ 25–30 lb',desc:'One hand and same-side knee on a bench or chair. Other arm hangs with dumbbell. Pull elbow up and back, keeping your shoulder level. Lower slowly.',note:'Do both sides equally and pay attention to the difference. Scoliosis often creates subtle left-right imbalances.'},
-    {name:'Dead bug',meta:'3×8 each side · bodyweight',desc:'Lie on your back, arms pointing at the ceiling, knees bent 90° in the air. Slowly lower one arm and the opposite leg toward the floor, keeping your lower back pressed flat. Return and switch.',note:'One of the best scoliosis-safe core moves. If your low back lifts off the floor, reduce range of motion — don\'t push through it.'},
-    {name:'Romanian deadlift',meta:'3×10 @ 25 lb',desc:'Hold a dumbbell in each hand, feet hip-width. Hinge at the hips — push them back with a slight knee bend and a flat back. Feel the hamstring stretch. Drive hips forward to stand.',note:'If your hip flares, try single-leg RDL at lighter weight — often more scoliosis-friendly than bilateral.'},
-    {name:'Dumbbell curl',meta:'3×12 @ 15 lb',desc:'Stand with dumbbells at sides, palms forward. Curl both together or alternate. Keep elbows pinned to your sides throughout the movement.',note:'Watch for shoulder compensation in a mirror — scoliosis can make this subtle. Both arms should look symmetrical.'},
-    {name:'Side plank hold',meta:'3×20 sec each side · bodyweight',desc:'On one forearm and the side of your bottom foot. Hold a straight line from head to heel. Don\'t let the hip drop.',note:'If the full version strains your hip or shoulder, bend the bottom knee. Your weaker side tells you which way your scoliosis leans.'},
-    {name:'Lateral raise',meta:'3×12 @ 8 lb',desc:'Stand with dumbbells at sides. Raise arms out until they reach shoulder height. Lower slowly — the descent is half the work.',note:'Keep the weight light. Heavy laterals cause shoulder shrugging, which is the last thing you want with scoliosis-related shoulder discomfort.'},
+    {name:'Goblet squat',meta:'10 reps @ 25–30 lb',desc:'Hold one dumbbell vertically at your chest with both hands. Squat down keeping elbows inside your knees. Drive heels into the floor to stand.',note:'The goblet position keeps your torso upright and loading symmetrical — ideal for scoliosis.'},
+    {name:'Single-arm dumbbell row',meta:'10 reps each side @ 25–30 lb',desc:'One hand and same-side knee on a bench or chair. Other arm hangs with dumbbell. Pull elbow up and back, shoulder level. Lower slowly.',note:'Do both sides equally. Scoliosis often creates left-right imbalances — pay attention to any difference between sides.'},
+    {name:'Dead bug',meta:'8 reps each side · bodyweight',desc:'Lie on back, arms at ceiling, knees 90° in air. Slowly lower opposite arm and leg toward the floor, lower back pressed flat. Return and switch.',note:'One of the best scoliosis-safe core moves. If your low back lifts off the floor, reduce range of motion.'},
+    {name:'Romanian deadlift',meta:'10 reps @ 25 lb',desc:'Dumbbells in each hand, feet hip-width. Hinge at hips — push them back, slight knee bend, flat back. Feel the hamstring stretch. Drive hips forward to stand.',note:'If your hip flares, try single-leg RDL at lighter weight — often more scoliosis-friendly.'},
+    {name:'Dumbbell curl',meta:'12 reps @ 15 lb',desc:'Stand with dumbbells at sides, palms forward. Curl both together or alternate. Keep elbows pinned to your sides throughout.',note:'Watch for shoulder compensation — scoliosis can make this subtle. Both arms should move symmetrically.'},
+    {name:'Side plank hold',meta:'20 sec each side · bodyweight',desc:'On one forearm and the side of your bottom foot. Hold a straight line from head to heel. Don\'t let the hip drop.',note:'Go to a bent-knee version if the full version strains your hip or shoulder. Your weaker side reflects your scoliosis lean.'},
+    {name:'Lateral raise',meta:'12 reps @ 8 lb',desc:'Stand with dumbbells at sides. Raise arms out to shoulder height. Lower slowly — the descent is half the work.',note:'Keep it light. Heavy laterals cause shoulder shrugging, which is the last thing you want with scoliosis-related shoulder discomfort.'},
   ],
   cooldown:[
-    {name:'Hip flexor stretch',meta:'30 sec each side',desc:'Kneel on one knee, other foot forward. Shift weight forward until you feel the stretch in the front of your back hip. Keep your torso tall. Switch sides.',note:'Notice which side is tighter — scoliosis-related hip discomfort is almost always asymmetric.'},
-    {name:'Chest opener',meta:'30 sec',desc:'Clasp hands behind your back. Gently squeeze shoulder blades together and lift your chest. Look slightly up if your neck allows.',note:'Counteracts desk posture and forward rounding. Good direct relief for scoliosis-related shoulder discomfort.'},
-    {name:'Child\'s pose',meta:'45–60 sec',desc:'Kneel and sit back toward your heels, extending arms forward on the floor. Let your back relax and broaden. Breathe into the low back.',note:'Full spinal decompression. A perfect final move — you\'re letting everything settle after being loaded.'},
+    {name:'Hip flexor stretch',meta:'30 sec each side',desc:'Kneel on one knee, other foot forward. Shift weight forward until you feel the front of the back hip open. Keep torso tall.',note:'Notice which side is tighter — scoliosis-related hip discomfort is almost always asymmetric.'},
+    {name:'Chest opener',meta:'30 sec',desc:'Clasp hands behind your back. Gently squeeze shoulder blades together and lift your chest.',note:'Counteracts desk posture and forward rounding. Good direct relief for scoliosis-related shoulder discomfort.'},
+    {name:'Child\'s pose',meta:'45–60 sec',desc:'Kneel and sit back toward heels, arms extended forward on the floor. Let your back relax and broaden. Breathe into the low back.',note:'Full spinal decompression after loading. The perfect final move.'},
   ],
   morning:[
-    {name:'Cat-cow',meta:'60 sec · 10 cycles',desc:'On hands and knees. Arch back and look up (cow), then round spine and tuck chin (cat). Slow and deliberate — breathe into each end position.',note:'Your spine has been compressed all night. This is the single most important morning move for scoliosis.'},
-    {name:'Thread the needle',meta:'30 sec each side',desc:'On hands and knees. Slide one arm under your body along the floor, rotating your upper spine until your shoulder drops toward the ground. Hold briefly, return, repeat gently.',note:'Targets thoracic rotation — where scoliosis creates the most stiffness. Go slowly, especially first thing.'},
-    {name:'Child\'s pose with side reach',meta:'30 sec each side',desc:'From child\'s pose, walk both hands to one side and hold. Feel the stretch along the opposite side of your torso and into your hip. Alternate sides.',note:'Addresses the lateral muscle shortening that scoliosis creates on one side. You\'ll notice one side is tighter — that\'s useful information.'},
-    {name:'Hip flexor stretch',meta:'40 sec each side',desc:'One knee on the floor, other foot forward. Shift weight forward until you feel the front of the back hip open. Keep your torso tall and neutral.',note:'Tight hip flexors tilt the pelvis forward and directly worsen scoliosis-related hip discomfort. Critical for desk workers.'},
-    {name:'90/90 hip stretch',meta:'45 sec each side',desc:'Sit on the floor with both legs bent at 90 degrees — one in front, one to the side. Sit tall over the front shin. Swap sides.',note:'Hip internal and external rotation simultaneously — the mobility most people lose first. Asymmetry between sides is common with scoliosis.'},
-    {name:'Doorway chest opener',meta:'30 sec',desc:'Stand in a doorframe, forearms on each side, one foot stepped through. Let gravity open your chest gently. Don\'t force it.',note:'Scoliosis and desk posture both pull the chest forward and in. This directly counteracts that pattern.'},
-    {name:'Neck side stretch',meta:'20 sec each side',desc:'Drop one ear toward your shoulder. Let the opposite shoulder relax downward. Don\'t pull with your hand — just let gravity do the work.',note:'Scoliosis tension often travels up into the neck. This releases it gently without any force.'},
+    {name:'Cat-cow',meta:'60 sec · 10 cycles',desc:'On hands and knees. Arch back and look up (cow), then round spine and tuck chin (cat). Slow — breathe into each position.',note:'Your spine has been compressed all night. The single most important morning move for scoliosis.'},
+    {name:'Thread the needle',meta:'30 sec each side',desc:'On hands and knees. Slide one arm under your body along the floor, rotating your upper spine until your shoulder drops toward the ground.',note:'Targets thoracic rotation — where scoliosis creates the most stiffness. Go slowly first thing.'},
+    {name:'Child\'s pose with side reach',meta:'30 sec each side',desc:'From child\'s pose, walk both hands to one side and hold. Feel the stretch along the opposite side of your torso and into your hip.',note:'Addresses lateral muscle shortening from scoliosis. One side will be noticeably tighter — useful to track over time.'},
+    {name:'Hip flexor stretch',meta:'40 sec each side',desc:'One knee on the floor, other foot forward. Shift weight forward until you feel the front of the back hip open. Torso tall.',note:'Tight hip flexors tilt the pelvis and directly worsen scoliosis-related hip discomfort. Critical for desk workers.'},
+    {name:'90/90 hip stretch',meta:'45 sec each side',desc:'Sit on the floor with both legs bent at 90 degrees — one in front, one to the side. Sit tall over the front shin.',note:'Hip rotation in both directions simultaneously — the mobility most people lose first with age.'},
+    {name:'Doorway chest opener',meta:'30 sec',desc:'Stand in a doorframe, forearms on each side, one foot stepped through. Let gravity open your chest gently.',note:'Scoliosis and desk posture both pull the chest forward and in. This directly counteracts that pattern.'},
+    {name:'Neck side stretch',meta:'20 sec each side',desc:'Drop one ear toward your shoulder. Let the opposite shoulder relax down. No pulling — just gravity.',note:'Scoliosis tension often travels up into the neck. This releases it gently.'},
   ]
 };
 
-// ── PHASE CONFIG ──────────────────────────────────────────────────────
+// ── PROGRAM CONFIG ────────────────────────────────────────────────────
 const PROGRAM_START = new Date('2026-05-25');
 const PHASES = [
-  {weeks:[1,2,3], title:'Phase 1 — Re-entry', text:'Just show up. 3 rounds, moderate effort. Skip an exercise if your hip or shoulder flares — never skip the session.'},
+  {weeks:[1,2,3], title:'Phase 1 — Re-entry',      text:'Just show up. 3 rounds, moderate effort. Skip an exercise if your hip or shoulder flares — never skip the session.'},
   {weeks:[4,5,6], title:'Phase 2 — Consolidation', text:'Add a 4th round to the circuit. Extend weekend walks or hikes by 10–15 min. Bump weight slightly if 3×10 feels easy.'},
-  {weeks:[7,8,9,10], title:'Phase 3 — Build', text:'Increase weight on goblet squat, row, and RDL. Consider re-introducing light jogging intervals on weekend walks if it feels natural.'},
+  {weeks:[7,8,9,10],title:'Phase 3 — Build',        text:'Increase weight on goblet squat, row, and RDL. Consider re-introducing light jogging intervals on weekend walks.'},
 ];
 
-// ── DATE HELPERS ──────────────────────────────────────────────────────
+// ── DATE / WEEK HELPERS ───────────────────────────────────────────────
 function getCurrentMonday(){
   const today = new Date(); today.setHours(0,0,0,0);
   const start = new Date(PROGRAM_START); start.setHours(0,0,0,0);
   if(today < start) return start;
-  const day = today.getDay(), diff = today.getDate() - day + (day===0 ? -6 : 1);
+  const day = today.getDay(), diff = today.getDate() - day + (day===0?-6:1);
   const mon = new Date(today); mon.setDate(diff); return mon;
 }
 function getWeekNumber(){
-  const mon = getCurrentMonday();
-  const start = new Date(PROGRAM_START); start.setHours(0,0,0,0);
-  return Math.max(1, Math.floor((mon - start) / (7*86400000)) + 1);
+  const mon = getCurrentMonday(), start = new Date(PROGRAM_START);
+  start.setHours(0,0,0,0);
+  return Math.max(1, Math.floor((mon-start)/(7*86400000))+1);
 }
-function getPhase(wk){
-  for(const p of PHASES){ if(p.weeks.includes(wk)) return p; }
-  return PHASES[PHASES.length-1];
-}
+function getPhase(wk){ for(const p of PHASES){ if(p.weeks.includes(wk)) return p; } return PHASES[PHASES.length-1]; }
 function getWeekId(){ return getCurrentMonday().toISOString().slice(0,10); }
 function getTodayId(){ return new Date().toISOString().slice(0,10); }
 
 // ── STORAGE ───────────────────────────────────────────────────────────
-function getWeekKey(){ return 'move_week_' + getWeekId(); }
-function getMorningKey(){ return 'move_morning_' + getTodayId(); }
-let weekState = {}, morningState = {};
+let weekState={}, morningState={};
 function loadAll(){
-  try{ weekState = JSON.parse(localStorage.getItem(getWeekKey()) || '{}'); }catch(e){ weekState={}; }
-  try{ morningState = JSON.parse(localStorage.getItem(getMorningKey()) || '{}'); }catch(e){ morningState={}; }
+  try{ weekState   = JSON.parse(localStorage.getItem('move_week_'+getWeekId())||'{}'); }catch(e){ weekState={}; }
+  try{ morningState= JSON.parse(localStorage.getItem('move_morning_'+getTodayId())||'{}'); }catch(e){ morningState={}; }
 }
-function saveWeek(){ try{ localStorage.setItem(getWeekKey(), JSON.stringify(weekState)); }catch(e){} }
-function saveMorning(){ try{ localStorage.setItem(getMorningKey(), JSON.stringify(morningState)); }catch(e){} }
+function saveWeek(){ try{ localStorage.setItem('move_week_'+getWeekId(), JSON.stringify(weekState)); }catch(e){} }
+function saveMorning(){ try{ localStorage.setItem('move_morning_'+getTodayId(), JSON.stringify(morningState)); }catch(e){} }
 
-// ── HEADER ────────────────────────────────────────────────────────────
-function setWeekLabel(){
-  const mon = getCurrentMonday();
-  const sun = new Date(mon); sun.setDate(mon.getDate()+6);
-  const fmt = {month:'short', day:'numeric'};
-  const wk = getWeekNumber();
-  document.getElementById('week-range').textContent =
-    'Week ' + wk + ' · ' + mon.toLocaleDateString('en-US',fmt) + ' – ' + sun.toLocaleDateString('en-US',fmt);
-}
-function renderPhaseBox(){
-  const wk = getWeekNumber();
-  const phase = getPhase(wk);
-  document.getElementById('phase-box').innerHTML =
-    `<div class="phase-title">${phase.title}</div><div class="phase-text">${phase.text}</div>`;
-  document.getElementById('checkin-banner').style.display = (wk===4) ? 'block' : 'none';
-}
-function setTodayLabel(){
-  const d = new Date();
-  document.getElementById('today-label').textContent =
-    d.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'});
-}
-function handleReset(){
-  const tab = document.querySelector('.tab.active').getAttribute('onclick').match(/'(\w+)'/)[1];
-  if(tab === 'morning'){
-    if(!confirm('Clear today\'s morning stretches?')) return;
-    morningState = {}; saveMorning(); renderMorning();
-  } else {
-    if(!confirm('Reset all checkboxes for this week?')) return;
-    weekState = {}; saveWeek(); renderTracker();
-  }
-}
-function updateResetLabel(){
-  const tab = document.querySelector('.tab.active').getAttribute('onclick').match(/'(\w+)'/)[1];
-  document.getElementById('reset-btn').textContent = tab === 'morning' ? 'Reset today' : 'Reset week';
-}
-
-// ── SVG CHECK ─────────────────────────────────────────────────────────
+// ── HELPERS ───────────────────────────────────────────────────────────
 function checkSVG(){ return `<svg viewBox="0 0 12 12"><polyline points="1.5,6 4.5,9.5 10.5,2.5"/></svg>`; }
 
-// ── WEEK TRACKER ──────────────────────────────────────────────────────
-function renderDay(dayId, label, type, items, trailNote){
+function isRoundComplete(day, r){
+  return CIRCUIT.every(ex => !!weekState[`${day}_r${r}_${ex.id}`]);
+}
+function overallProgress(day){
+  let done = 0, total = 2 + CIRCUIT.length * ROUNDS; // warmup + cooldown + circuit
+  if(weekState[`${day}_warmup`]) done++;
+  if(weekState[`${day}_cooldown`]) done++;
+  for(let r=1;r<=ROUNDS;r++) CIRCUIT.forEach(ex=>{ if(weekState[`${day}_r${r}_${ex.id}`]) done++; });
+  return Math.round(done/total*100);
+}
+
+// ── RENDER STRENGTH DAY ───────────────────────────────────────────────
+function renderStrengthDay(dayId, label){
   const c = document.getElementById('day-'+dayId);
-  let checked = 0;
-  const rows = items.map(item => {
-    const k = dayId+'_'+item.id;
+  const activeRound = weekState[`${dayId}_activeRound`] || 1;
+  const pct = overallProgress(dayId);
+
+  // warmup row
+  const wuOn = !!weekState[`${dayId}_warmup`];
+  const warmupRow = `<div class="item-row" onclick="toggleSingle('${dayId}','warmup')" role="checkbox">
+    <div class="cb${wuOn?' on':''}" id="cb-${dayId}-warmup">${checkSVG()}</div>
+    <div>
+      <div class="item-label${wuOn?' done':''}" id="lbl-${dayId}-warmup">${WARMUP.label}</div>
+      <div class="item-sub${wuOn?' done':''}" id="sub-${dayId}-warmup">${WARMUP.sub}</div>
+    </div>
+  </div>`;
+
+  // round selector buttons
+  const roundBtns = [1,2,3].map(r => {
+    const complete = isRoundComplete(dayId, r);
+    const active = r === activeRound && !complete;
+    const cls = complete ? 'round-btn complete' : active ? 'round-btn active' : 'round-btn';
+    return `<button class="${cls}" id="rbtn-${dayId}-${r}" onclick="setRound('${dayId}',${r})">${complete?'✓ ':''} Round ${r}</button>`;
+  }).join('');
+
+  // circuit rows for active round
+  const circuitRows = CIRCUIT.map(ex => {
+    const k = `${dayId}_r${activeRound}_${ex.id}`;
     const on = !!weekState[k];
+    return `<div class="item-row" onclick="toggleCircuit('${dayId}',${activeRound},'${ex.id}')" role="checkbox">
+      <div class="cb${on?' on':''}" id="cb-${k}">${checkSVG()}</div>
+      <div>
+        <div class="item-label${on?' done':''}" id="lbl-${k}">${ex.label}</div>
+        <div class="item-sub${on?' done':''}" id="sub-${k}">${ex.sub}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // cooldown row
+  const cdOn = !!weekState[`${dayId}_cooldown`];
+  const cooldownRow = `<div class="item-row" onclick="toggleSingle('${dayId}','cooldown')" role="checkbox">
+    <div class="cb${cdOn?' on':''}" id="cb-${dayId}-cooldown">${checkSVG()}</div>
+    <div>
+      <div class="item-label${cdOn?' done':''}" id="lbl-${dayId}-cooldown">${COOLDOWN.label}</div>
+      <div class="item-sub${cdOn?' done':''}" id="sub-${dayId}-cooldown">${COOLDOWN.sub}</div>
+    </div>
+  </div>`;
+
+  c.innerHTML = `<div class="day-card">
+    <div class="day-head"><div class="day-name">${label}</div><div class="day-badge">Strength</div></div>
+    <div class="day-subhead">Mon / Wed / Thu</div>
+    ${warmupRow}
+    <div class="round-divider"></div>
+    <div class="round-selector" id="roundsel-${dayId}">${roundBtns}</div>
+    ${circuitRows}
+    <div class="round-divider"></div>
+    ${cooldownRow}
+    <div class="progress-wrap"><div class="progress-fill" id="bar-${dayId}" style="width:${pct}%"></div></div>
+  </div>`;
+}
+
+function setRound(dayId, r){
+  weekState[`${dayId}_activeRound`] = r;
+  saveWeek();
+  renderStrengthDay(dayId, {mon:'Monday',wed:'Wednesday',thu:'Thursday'}[dayId]);
+}
+
+function toggleSingle(dayId, which){
+  const k = `${dayId}_${which}`;
+  weekState[k] = !weekState[k];
+  saveWeek();
+  const on = weekState[k];
+  document.getElementById(`cb-${dayId}-${which}`).className = 'cb'+(on?' on':'');
+  document.getElementById(`lbl-${dayId}-${which}`).className = 'item-label'+(on?' done':'');
+  document.getElementById(`sub-${dayId}-${which}`).className = 'item-sub'+(on?' done':'');
+  document.getElementById(`bar-${dayId}`).style.width = overallProgress(dayId)+'%';
+}
+
+function toggleCircuit(dayId, r, exId){
+  const k = `${dayId}_r${r}_${exId}`;
+  weekState[k] = !weekState[k];
+  saveWeek();
+  const on = weekState[k];
+  document.getElementById(`cb-${k}`).className = 'cb'+(on?' on':'');
+  document.getElementById(`lbl-${k}`).className = 'item-label'+(on?' done':'');
+  document.getElementById(`sub-${k}`).className = 'item-sub'+(on?' done':'');
+  document.getElementById(`bar-${dayId}`).style.width = overallProgress(dayId)+'%';
+  // auto-advance round when all exercises in this round are checked
+  if(isRoundComplete(dayId, r) && r < ROUNDS){
+    setTimeout(()=>{ setRound(dayId, r+1); }, 400);
+  } else {
+    // refresh round buttons
+    [1,2,3].forEach(ri=>{
+      const complete = isRoundComplete(dayId,ri);
+      const active = ri === r && !complete;
+      const btn = document.getElementById(`rbtn-${dayId}-${ri}`);
+      if(btn){ btn.className = complete?'round-btn complete':active?'round-btn active':'round-btn';
+               btn.textContent = (complete?'✓ ':'')+' Round '+ri; }
+    });
+  }
+}
+
+// ── RENDER WEEKEND ────────────────────────────────────────────────────
+function renderWeekend(){
+  const c = document.getElementById('day-wknd');
+  let checked=0;
+  const rows = WEEKEND.map(item=>{
+    const k=`wknd_${item.id}`, on=!!weekState[k];
     if(on) checked++;
-    return `<div class="item-row" onclick="toggleWeek('${dayId}','${item.id}')" role="checkbox" aria-checked="${on}">
+    return `<div class="item-row" onclick="toggleWeekend('${item.id}')" role="checkbox">
       <div class="cb${on?' on':''}" id="cb-${k}">${checkSVG()}</div>
       <div>
         <div class="item-label${on?' done':''}" id="lbl-${k}">${item.label}</div>
@@ -302,46 +388,52 @@ function renderDay(dayId, label, type, items, trailNote){
       </div>
     </div>`;
   }).join('');
-  const pct = Math.round(checked/items.length*100);
-  c.innerHTML = `<div class="day-card">
-    <div class="day-head"><div class="day-name">${label}</div><div class="day-badge">${type}</div></div>
-    <div class="day-type">${type==='Strength'?'Mon / Wed / Thu':'Weekend'}</div>
+  const pct=Math.round(checked/WEEKEND.length*100);
+  c.innerHTML=`<div class="day-card">
+    <div class="day-head"><div class="day-name">Weekend</div><div class="day-badge">Walk / Hike</div></div>
+    <div class="day-subhead">Weekend</div>
     ${rows}
-    <div class="progress-wrap"><div class="progress-fill" id="bar-${dayId}" style="width:${pct}%"></div></div>
-    ${trailNote?`<div class="trail-note">Swap a long walk for a hike any weekend — Placerita Canyon, Ed Davis, or Towsley all count.</div>`:''}
+    <div class="progress-wrap"><div class="progress-fill" id="bar-wknd" style="width:${pct}%"></div></div>
+    <div class="trail-note">Swap a long walk for a hike any weekend — Placerita Canyon, Ed Davis, or Towsley all count.</div>
   </div>`;
 }
-function toggleWeek(dayId, itemId){
-  const k = dayId+'_'+itemId;
-  weekState[k] = !weekState[k];
-  saveWeek();
-  const on = weekState[k];
-  document.getElementById('cb-'+k).className = 'cb'+(on?' on':'');
-  document.getElementById('lbl-'+k).className = 'item-label'+(on?' done':'');
-  document.getElementById('sub-'+k).className = 'item-sub'+(on?' done':'');
-  const items = dayId==='wknd' ? WEEKEND : STRENGTH;
-  let checked = 0;
-  items.forEach(i=>{ if(weekState[dayId+'_'+i.id]) checked++; });
-  document.getElementById('bar-'+dayId).style.width = Math.round(checked/items.length*100)+'%';
-}
-function renderTracker(){
-  setWeekLabel(); renderPhaseBox();
-  renderDay('mon','Monday','Strength',STRENGTH,false);
-  renderDay('wed','Wednesday','Strength',STRENGTH,false);
-  renderDay('thu','Thursday','Strength',STRENGTH,false);
-  renderDay('wknd','Weekend','Walk / Hike',WEEKEND,true);
+function toggleWeekend(itemId){
+  const k=`wknd_${itemId}`; weekState[k]=!weekState[k]; saveWeek();
+  const on=weekState[k];
+  document.getElementById(`cb-${k}`).className='cb'+(on?' on':'');
+  document.getElementById(`lbl-${k}`).className='item-label'+(on?' done':'');
+  document.getElementById(`sub-${k}`).className='item-sub'+(on?' done':'');
+  let checked=0; WEEKEND.forEach(i=>{if(weekState[`wknd_${i.id}`])checked++;});
+  document.getElementById('bar-wknd').style.width=Math.round(checked/WEEKEND.length*100)+'%';
 }
 
-// ── MORNING ROUTINE ───────────────────────────────────────────────────
+// ── TRACKER HEADER ────────────────────────────────────────────────────
+function renderTrackerHeader(){
+  const mon=getCurrentMonday(), sun=new Date(mon);
+  sun.setDate(mon.getDate()+6);
+  const fmt={month:'short',day:'numeric'}, wk=getWeekNumber();
+  document.getElementById('week-range').textContent='Week '+wk+' · '+mon.toLocaleDateString('en-US',fmt)+' – '+sun.toLocaleDateString('en-US',fmt);
+  const phase=getPhase(wk);
+  document.getElementById('phase-box').innerHTML=`<div class="phase-title">${phase.title}</div><div class="phase-text">${phase.text}</div>`;
+  document.getElementById('checkin-banner').style.display=(wk===4)?'block':'none';
+}
+function renderTracker(){
+  renderTrackerHeader();
+  renderStrengthDay('mon','Monday');
+  renderStrengthDay('wed','Wednesday');
+  renderStrengthDay('thu','Thursday');
+  renderWeekend();
+}
+
+// ── MORNING ───────────────────────────────────────────────────────────
 function renderMorning(){
-  setTodayLabel();
-  const c = document.getElementById('morning-items');
-  let checked = 0;
-  const rows = MORNING_ITEMS.map(item => {
-    const on = !!morningState[item.id];
-    if(on) checked++;
+  document.getElementById('today-label').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const c=document.getElementById('morning-items');
+  let checked=0;
+  const rows=MORNING_ITEMS.map(item=>{
+    const on=!!morningState[item.id]; if(on)checked++;
     return `<div class="day-card" style="margin-bottom:8px">
-      <div class="item-row" style="padding:0" onclick="toggleMorning('${item.id}')" role="checkbox" aria-checked="${on}">
+      <div class="item-row" style="padding:0" onclick="toggleMorning('${item.id}')" role="checkbox">
         <div class="cb amber${on?' on':''}" id="mcb-${item.id}">${checkSVG()}</div>
         <div>
           <div class="item-label${on?' done':''}" id="mlbl-${item.id}">${item.label}</div>
@@ -350,35 +442,29 @@ function renderMorning(){
       </div>
     </div>`;
   }).join('');
-  const pct = Math.round(checked/MORNING_ITEMS.length*100);
-  c.innerHTML = rows + `<div class="progress-wrap" style="margin-top:4px"><div class="progress-fill amber" id="bar-morning" style="width:${pct}%"></div></div>`;
+  const pct=Math.round(checked/MORNING_ITEMS.length*100);
+  c.innerHTML=rows+`<div class="progress-wrap" style="margin-top:4px"><div class="progress-fill amber" id="bar-morning" style="width:${pct}%"></div></div>`;
 }
-function toggleMorning(itemId){
-  morningState[itemId] = !morningState[itemId];
-  saveMorning();
-  const on = morningState[itemId];
-  document.getElementById('mcb-'+itemId).className = 'cb amber'+(on?' on':'');
-  document.getElementById('mlbl-'+itemId).className = 'item-label'+(on?' done':'');
-  document.getElementById('msub-'+itemId).className = 'item-sub'+(on?' done':'');
-  let checked = 0;
-  MORNING_ITEMS.forEach(i=>{ if(morningState[i.id]) checked++; });
-  document.getElementById('bar-morning').style.width = Math.round(checked/MORNING_ITEMS.length*100)+'%';
+function toggleMorning(id){
+  morningState[id]=!morningState[id]; saveMorning();
+  const on=morningState[id];
+  document.getElementById('mcb-'+id).className='cb amber'+(on?' on':'');
+  document.getElementById('mlbl-'+id).className='item-label'+(on?' done':'');
+  document.getElementById('msub-'+id).className='item-sub'+(on?' done':'');
+  let checked=0; MORNING_ITEMS.forEach(i=>{if(morningState[i.id])checked++;});
+  document.getElementById('bar-morning').style.width=Math.round(checked/MORNING_ITEMS.length*100)+'%';
 }
 
-// ── EXERCISE REFERENCE ────────────────────────────────────────────────
-function renderExList(containerId, exArr){
-  const c = document.getElementById(containerId);
-  c.innerHTML = exArr.map((ex,i) => {
-    const id = 'x-'+containerId+'-'+i;
+// ── EXERCISES ─────────────────────────────────────────────────────────
+function renderExList(containerId,exArr){
+  document.getElementById(containerId).innerHTML=exArr.map((ex,i)=>{
+    const id='x-'+containerId+'-'+i;
     return `<div class="ex-card">
       <div class="ex-top" onclick="toggleEx('${id}')">
-        <div class="ex-left">
-          <div class="ex-name">${ex.name}</div>
-          <div class="ex-meta">${ex.meta}</div>
-        </div>
+        <div class="ex-left"><div class="ex-name">${ex.name}</div><div class="ex-meta">${ex.meta}</div></div>
         <svg class="chevron" id="chev-${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </div>
-      <div class="divider"></div>
+      <div class="ex-divider"></div>
       <div class="ex-body" id="${id}">
         <p class="ex-desc">${ex.desc}</p>
         <p class="ex-scolio">${ex.note}</p>
@@ -391,19 +477,29 @@ function toggleEx(id){
   document.getElementById('chev-'+id).classList.toggle('open');
 }
 function renderExercises(){
-  renderExList('ex-warmup', EX.warmup);
-  renderExList('ex-circuit', EX.circuit);
-  renderExList('ex-cooldown', EX.cooldown);
-  renderExList('ex-morning', EX.morning);
+  renderExList('ex-warmup',EX.warmup);
+  renderExList('ex-circuit',EX.circuit);
+  renderExList('ex-cooldown',EX.cooldown);
+  renderExList('ex-morning',EX.morning);
 }
 
-// ── TABS ──────────────────────────────────────────────────────────────
+// ── TABS & RESET ──────────────────────────────────────────────────────
 function showTab(tab){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.querySelector(`[onclick="showTab('${tab}')"]`).classList.add('active');
   document.getElementById(tab).classList.add('active');
-  updateResetLabel();
+  document.getElementById('reset-btn').textContent=tab==='morning'?'Reset today':'Reset week';
+}
+function handleReset(){
+  const tab=document.querySelector('.tab.active').getAttribute('onclick').match(/'(\w+)'/)[1];
+  if(tab==='morning'){
+    if(!confirm('Clear today\'s morning stretches?')) return;
+    morningState={}; saveMorning(); renderMorning();
+  } else {
+    if(!confirm('Reset all checkboxes for this week?')) return;
+    weekState={}; saveWeek(); renderTracker();
+  }
 }
 
 // ── INIT ──────────────────────────────────────────────────────────────
@@ -411,11 +507,7 @@ loadAll();
 renderTracker();
 renderMorning();
 renderExercises();
-
-// ── SERVICE WORKER ────────────────────────────────────────────────────
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').catch(()=>{});
-}
+if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
 </html>
